@@ -6,7 +6,11 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [0.2.0] - 2026-11-28
 
-Penalties and warnings become a family's choice. The database migrates on start (migrations 14 and 15); take a backup before updating, as usual.
+Penalties and warnings become a family's choice, and the footer shows the version. The database migrates on start (migrations 14 and 15); take a backup before updating, as usual.
+
+### Added
+
+- The footer of the sign-in page, setup and Settings shows the version the installation runs (`v0.2.0`); `GET /api/config` returns it as `version`.
 
 ### Added for families
 

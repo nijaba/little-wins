@@ -33,6 +33,12 @@ test.describe('with reduced motion', () => {
   });
 });
 
+test('E2E-261 the footer ends with the version the installation runs', async ({ page }) => {
+  await page.goto('/');
+  const version = require('../package.json').version;
+  await expect(page.locator('.legal .version')).toHaveText(`v${version}`);
+});
+
 test('E2E-162 the footer links to the project page, before Privacy and Terms', async ({ page }) => {
   await page.goto('/');
   const about = page.locator('.legal').getByRole('link', { name: 'About Little Wins' });

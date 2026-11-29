@@ -570,6 +570,12 @@ test('ED-07 a write route answers 404 to GET and 405 to other methods', async ()
   assert.deepEqual((await r.json()).providers.sort(), ['github', 'google']);
 });
 
+test('SV-09 the config endpoint reports the version from package.json', async () => {
+  const cfg = await (await fetch(`${srv.base}/api/config`)).json();
+  assert.equal(cfg.version, require('../package.json').version);
+  assert.match(cfg.version, /^\d+\.\d+\.\d+/);
+});
+
 test('SV-01 data survives a restart and sessions stay valid', async () => {
   const before = await state();
   const kidBefore = await state(kid);

@@ -168,6 +168,8 @@
     ]
       .filter(([u]) => /^https?:\/\//i.test(u || ''))
       .map(([u, t]) => `<a href="${esc(u)}" target=_blank rel="noopener noreferrer">${t}</a>`);
+    // The version this installation runs, last (an older server doesn't say).
+    if (cfg.version) a.push(`<span class=version>v${esc(cfg.version)}</span>`);
     return a.length ? `<p class="center legal"><small>${a.join(' · ')}</small></p>` : '';
   };
 

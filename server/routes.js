@@ -405,6 +405,7 @@ function createRouter({
       200,
       {
         appName: messages.appName,
+        version: config.version,
         providers: Object.keys(config.providers),
         signupMode: config.signupMode,
         privacyUrl: config.privacyUrl || null,

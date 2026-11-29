@@ -309,7 +309,7 @@ ssh <user>@<server> 'cd ~/little-wins && mkdir -p ~/little-wins-backup && cp dat
 ssh <user>@<server> 'cd ~/little-wins && docker compose ps && docker compose logs --tail 5'
 ```
 
-The container should show `Up (healthy)` (the image checks `/healthz` every 30 seconds; the first check comes about 10 seconds after start), and the log should end with `up`. Then open the app in a browser. With the Caddy or nginx setup, add `-f deploy/caddy/docker-compose.yml --env-file .env` (or the nginx file) after `docker compose`, the same as when you started it.
+The container should show `Up (healthy)` (the image checks `/healthz` every 30 seconds; the first check comes about 10 seconds after start), and the log should end with `up`. Then open the app in a browser: the footer of the sign-in page and of Settings ends with the version now running (for example `v0.2.0`). With the Caddy or nginx setup, add `-f deploy/caddy/docker-compose.yml --env-file .env` (or the nginx file) after `docker compose`, the same as when you started it.
 
 The data is safe through updates: `data/` is only mounted into the container, never part of the image or of git. The app only ever *adds* columns or tables at startup, so new code works with an existing database. Devices stay signed in: sessions are stored in the database. (The one exception was the move from PINs to sign-in: that update drops the old PIN sessions.)
 

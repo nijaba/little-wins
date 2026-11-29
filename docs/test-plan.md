@@ -381,6 +381,7 @@ Refusal to start on bad configuration; data surviving restarts.
 | SV-06 | Localhost development works with a random secret and the fake provider | API |
 | SV-07 | A bad LIMIT_* value refuses to start | API |
 | SV-08 | An unreadable OPERATOR_ALLOWLIST entry refuses to start | API |
+| SV-09 | The config endpoint reports the version from package.json | API |
 
 ## MG: Migrations
 
