@@ -1,6 +1,6 @@
 {
   "name": "little-wins-bot",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "The Little Wins Telegram group's bot: welcome check, answers about the app, GitHub issues",
   "license": "Apache-2.0",
   "private": true,
