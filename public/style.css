@@ -461,6 +461,12 @@ select {
   text-align: left;
 }
 
+/* A line of explanation under a checkbox */
+.chk + small {
+  display: block;
+  margin: 4px 0 0;
+}
+
 .chk input,
 .radios input {
   width: auto;

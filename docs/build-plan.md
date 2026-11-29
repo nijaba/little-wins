@@ -147,6 +147,9 @@ strict CSP, in light and dark mode, and still with reduced motion. Each item get
 
 ## Later (not yet scheduled)
 
+- [x] Penalties and warnings as a family's choice: one switch, off for a new family, on for families that had them
+  (owner's request, 2026-11-28)
+
 - [ ] Launch announcement (blog post), linked from the README and the project page; a draft for parents is in the
   owner's git-ignored notes, waiting for the go-ahead (moved from phase 6, 2026-11-17)
 - [ ] A blog page on the project site (`site/`, published by GitHub Pages) for the launch post and later ones: the same

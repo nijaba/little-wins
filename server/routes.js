@@ -240,13 +240,18 @@ function createRouter({
       if (!name) return [400, apiError('nameRequired')];
       if (!validTimeZone(b.timezone)) return [400, apiError('invalidTimeZone')];
       // An older page may not send a language: keep the family's.
-      const language = b.language ?? repo.family(fid).language;
+      const family = repo.family(fid);
+      const language = b.language ?? family.language;
       if (!i18n.isLanguage(language)) return [400, apiError('invalidLanguage')];
+      // Penalties and warnings: kept as they are when the page doesn't send the switch.
+      const penalties = b.penalties ?? !!family.penalties;
+      if (typeof penalties !== 'boolean') return [400, apiError('badRequest')];
       repo.updateFamily(fid, {
         name,
         timezone: b.timezone,
         weekStart: +b.week_start === 0 ? 0 : 1,
         language,
+        penalties,
       });
       return [200, state()];
     },
@@ -353,7 +358,11 @@ function createRouter({
     if (!child || !item) return [404, apiError('notFound')];
     // An item for some children only can't be recorded for another child.
     if (!repo.itemAppliesTo(fid, item.id, child.id)) return [400, apiError('badRequest')];
-    const day = today(repo.family(fid).timezone);
+    const family = repo.family(fid);
+    // A family that turned penalties and warnings off records neither (past ones stay).
+    if (!family.penalties && (kind === 'warn' || (kind === 'add' && item.kind === 'penalty')))
+      return [403, apiError('penaltiesOff')];
+    const day = today(family.timezone);
     const limited = full(fid, 'entriesPerDay', day);
     if (limited) return limited;
     const who = repo.parents(fid).find((p) => p.id === s.userId)?.name || 'Parent';
@@ -474,11 +483,15 @@ function createRouter({
     // Default: the browser's language.
     const language = b.language ?? i18n.fromAcceptLanguage(req.headers['accept-language']);
     if (!i18n.isLanguage(language)) return [400, apiError('invalidLanguage')];
+    // Setup asks, unticked; a request without the field (an older page) keeps them on, as before.
+    const penalties = b.penalties ?? true;
+    if (typeof penalties !== 'boolean') return [400, apiError('badRequest')];
     const fid = repo.createFamily({
       name: familyName,
       timezone: b.timezone,
       weekStart: +b.week_start === 0 ? 0 : 1,
       language,
+      penalties,
       ownerId: s.userId,
       childName,
       starter: b.starter !== false,

@@ -98,3 +98,7 @@ project page skips them. So run them locally after any change to the page or the
 | E2E-240 | first, last, first star in the child's jar opens the emoji picker; the pick is the child's only|
 | E2E-250 | the operator opens the dashboard from the app, changes a setting, sees a refusal, resets it |
 | E2E-251 | the dashboard tells a visitor to sign in first                                |
+| E2E-252 | setup shows the penalties box unticked; a family made that way has no warning buttons, Penalties section or Settings list |
+| E2E-253 | ticking the box in Settings → Family brings them back (and survives a reload); unticking hides them again |
+| E2E-254 | the weekly review leaves out points lost and warnings while off, and shows them when on |
+| E2E-255 | the parent tour skips the warning and penalty steps while off (6 steps)      |

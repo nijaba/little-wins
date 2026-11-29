@@ -225,6 +225,12 @@ const migrations = [
     db.exec(`CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL, updated TEXT NOT NULL,
       updated_by INT REFERENCES users(id) ON DELETE SET NULL);`);
   },
+
+  // 14: penalties and warnings as a family's choice. Families that existed keep them (1); setup
+  // asks a new family, unticked by default.
+  (db) => {
+    addColumn(db, 'families', 'penalties', 'INT NOT NULL DEFAULT 1');
+  },
 ];
 
 function migrate(db) {

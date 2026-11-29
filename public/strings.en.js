@@ -101,6 +101,9 @@ window.LW_STRINGS.en = {
     monday: 'Monday',
     sunday: 'Sunday',
     starter: 'Start with a sample list of behaviors and rewards',
+    penalties: 'Use penalties and warnings',
+    penaltiesHint:
+      'They take points away or flag a behavior. Only parents see them, and you can turn them on later in Settings.',
     language: 'Language',
     create: 'Create',
     private:
@@ -288,6 +291,9 @@ window.LW_STRINGS.en = {
     monday: 'Monday',
     sunday: 'Sunday',
     language: 'Language',
+    penaltiesSwitch: 'Use penalties and warnings',
+    penaltiesHint:
+      'Only parents see them. Turned off, they disappear from Today and Settings; past ones stay in History.',
     save: 'Save',
     children: 'Children',
     rename: 'Rename',
@@ -481,6 +487,7 @@ window.LW_STRINGS.en = {
     invalidDay: 'That day is not valid.',
     invalidTimeZone: 'Unknown time zone.',
     invalidLanguage: 'Unknown language.',
+    penaltiesOff: 'Penalties and warnings are turned off for this family.',
     setupDone: 'This account already has a family.',
     setupNotAllowed: 'Finish signing in first.',
     privateInstance:

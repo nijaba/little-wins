@@ -32,6 +32,7 @@ module.exports = {
   invalidDay: 'Invalid day',
   invalidTimeZone: 'Unknown time zone',
   invalidLanguage: 'Unknown language',
+  penaltiesOff: 'Penalties and warnings are turned off for this family',
   setupDone: 'This account already has a family',
   setupNotAllowed: 'Finish signing in first',
   lastChild: 'A family needs at least one child',

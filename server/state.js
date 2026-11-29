@@ -56,7 +56,13 @@ function buildState(
 
   const state = {
     role,
-    family: { name: family.name, timezone: family.timezone, weekStart, language: family.language },
+    family: {
+      name: family.name,
+      timezone: family.timezone,
+      weekStart,
+      language: family.language,
+      penalties: !!family.penalties,
+    },
     // A child's device sees only its own child.
     children: parent ? children : [selected],
     childId: cid,
