@@ -51,7 +51,7 @@ test('E2E-253 ticking the box in Settings → Family brings warnings and penalti
   await expect(page.getByRole('heading', { name: 'Penalties' })).toHaveCount(0);
 });
 
-test('E2E-254 the weekly review leaves out points lost and warnings while off, and shows them when on', async ({
+test('E2E-254 the weekly review shows points lost and warnings when on, and still for a week that had some after turning off', async ({
   page,
 }) => {
   await startFamily(page, { child: 'Robin', penalties: true });
@@ -74,6 +74,22 @@ test('E2E-254 the weekly review leaves out points lost and warnings while off, a
   await fam.getByLabel(label).uncheck();
   await fam.getByRole('button', { name: 'Save' }).click();
   await open();
+  // This week had a warning before the switch went off, so the review still shows it in full.
+  await expect(page.getByText('Points earned')).toBeVisible();
+  await expect(page.getByText('Points lost (penalties)')).toBeVisible();
+  await expect(page.getByText('Warnings', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Warnings for' })).toBeVisible();
+  await expect(page.locator('.rv-table thead th')).toHaveCount(5);
+});
+
+test('E2E-256 the weekly review of a family without penalties and warnings leaves them out', async ({
+  page,
+}) => {
+  await startFamily(page, { child: 'Robin', penalties: false });
+  await card(page, 'Tidy room').getByRole('button', { name: '+', exact: true }).click();
+  await goTab(page, 'Week');
+  await page.getByRole('button', { name: 'Weekly review' }).click();
+  await expect(page.getByRole('heading', { name: 'Weekly review: Robin' })).toBeVisible();
   await expect(page.getByText('Points earned')).toBeVisible();
   await expect(page.getByText('Points lost (penalties)')).toHaveCount(0);
   await expect(page.getByText('Warnings', { exact: true })).toHaveCount(0);

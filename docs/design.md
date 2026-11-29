@@ -74,7 +74,7 @@ Owner's decisions, 2026-11-28. Some families don't want anything that takes poin
 - **While off:**
   - Today shows no warning buttons and no Penalties section; Settings hides the Penalties list (kept as it is, so turning the switch on again brings it back).
   - The server refuses a new penalty or warning (`403`, code `penaltiesOff`), so an older page or another parent's phone can't record one.
-  - The weekly review leaves out points lost, warnings and warnings by behavior; the guided tour skips its warning and penalty steps.
+  - The weekly review leaves out points lost, warnings and warnings by behavior, except for a week that has some (from before the switch was turned off), so an old week still prints in full; the last-weeks table keeps those columns while any of its weeks has some. The guided tour skips its warning and penalty steps.
   - Past penalties and warnings stay in History, keep counting toward the balance, and can still be undone or given a note: rewriting the past would change balances and stars the child has already seen.
 - **Per child** stays possible as before: a penalty can be for some children only. The switch is the family-wide "not in our house".
 - The child's view never showed penalties or warnings, so it doesn't change.

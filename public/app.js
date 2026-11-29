@@ -1370,7 +1370,9 @@
       `<div class=row><div>${label}</div><div><b>${value}</b></div></div>`;
     let h = `<div class="card wnav noprint"><button class="b g" ${rev.prev ? `data-action=review-week data-week="${rev.prev}"` : 'disabled'} aria-label="${wk.prevLabel}">‹</button><div><b>${rev.current ? wk.thisWeek : wk.weekOf(fd(rev.start))}</b><br><small>${range}</small></div><button class="b g" ${rev.next ? `data-action=review-week data-week="${rev.next}"` : 'disabled'} aria-label="${wk.nextLabel}">›</button></div>`;
     h += `<h3>${R.title(esc(rev.child.name))}</h3><p class=hint><small>${range}</small></p>`;
-    h += `<div class=card>${stat(R.stars, `${w.stars} ${STR.star}`)}${stat(R.earned, `+${w.earned}`)}${pens() ? stat(R.lost, w.lost ? `−${w.lost}` : '0') + stat(R.warnings, w.warnings) : ''}${stat(R.perfectDays, w.perfectDays)}${stat(R.badDays, w.badDays)}</div>`;
+    // With penalties and warnings off, a week (or the last weeks) that still has some keeps showing them.
+    const past = rev.recent.some((x) => x.lost || x.warnings);
+    h += `<div class=card>${stat(R.stars, `${w.stars} ${STR.star}`)}${stat(R.earned, `+${w.earned}`)}${pens() || w.lost || w.warnings ? stat(R.lost, w.lost ? `−${w.lost}` : '0') + stat(R.warnings, w.warnings) : ''}${stat(R.perfectDays, w.perfectDays)}${stat(R.badDays, w.badDays)}</div>`;
     const most = Math.max(1, ...rev.byDay.map((d) => d.earned));
     h += `<h3>${R.byDay}</h3><div class=card>${rev.byDay
       .map(
@@ -1395,13 +1397,13 @@
         ? `<h3>${title}</h3><div class=card>${rows.map((x) => `<div class=row><div>${esc(x.name)}</div><div><b>${fmt(x)}</b></div></div>`).join('')}</div>`
         : '';
     h += list(R.top, rev.top, (x) => `${R.times(x.times)} · +${x.points}`);
-    if (pens()) h += list(R.warnedFor, rev.warnedFor, (x) => R.times(x.times));
+    h += list(R.warnedFor, rev.warnedFor, (x) => R.times(x.times));
     if (!w.earned && !w.lost && !w.warnings && !w.perfectDays && !w.badDays)
       h += `<p class=center><small>${R.none}</small></p>`;
-    h += `<h3>${R.recent}</h3><div class="card rv-table"><table><thead><tr><th>${R.week}</th><th>${STR.star}</th><th>+</th>${pens() ? '<th>−</th><th>⚠</th>' : ''}</tr></thead><tbody>${rev.recent
+    h += `<h3>${R.recent}</h3><div class="card rv-table"><table><thead><tr><th>${R.week}</th><th>${STR.star}</th><th>+</th>${pens() || past ? '<th>−</th><th>⚠</th>' : ''}</tr></thead><tbody>${rev.recent
       .map(
         (x) =>
-          `<tr><td>${fd(x.start)}</td><td>${x.stars}</td><td>${x.earned}</td>${pens() ? `<td>${x.lost}</td><td>${x.warnings}</td>` : ''}</tr>`,
+          `<tr><td>${fd(x.start)}</td><td>${x.stars}</td><td>${x.earned}</td>${pens() || past ? `<td>${x.lost}</td><td>${x.warnings}</td>` : ''}</tr>`,
       )
       .join('')}</tbody></table></div>`;
     h += `<p class="center noprint"><button class=b data-action=print>${R.print}</button> <button class="b g" data-action=review-close>${R.back}</button></p>`;

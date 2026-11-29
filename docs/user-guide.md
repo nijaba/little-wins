@@ -224,7 +224,7 @@ Everything in **Settings** is in folding sections. Each header shows a count; ta
 - **Family:** the family's name, time zone, which day the week starts, and the language. **Save** applies them
   to every device in the family. **Use penalties and warnings** turns them on or off for the whole family.
   Turned off, the warning buttons and penalties disappear from Today and Settings, and the weekly review
-  leaves them out. Penalties and warnings already given stay in History and still count, and your penalty list
+  leaves them out, except for weeks that had some, which still show and print in full. Penalties and warnings already given stay in History and still count, and your penalty list
   is kept for when you turn them back on.
 - **Children:** **🔔 Notices on their device** lets your child's phone or tablet get a notice when they unlock
   a reward or reach a milestone ("⭐ You unlocked New book!"). Turn it on here, then tap **Turn on

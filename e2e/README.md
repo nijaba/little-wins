@@ -100,5 +100,6 @@ project page skips them. So run them locally after any change to the page or the
 | E2E-251 | the dashboard tells a visitor to sign in first                                |
 | E2E-252 | setup shows the penalties box unticked; a family made that way has no warning buttons, Penalties section or Settings list |
 | E2E-253 | ticking the box in Settings → Family brings them back (and survives a reload); unticking hides them again |
-| E2E-254 | the weekly review leaves out points lost and warnings while off, and shows them when on |
+| E2E-254 | the weekly review shows points lost and warnings when on, and still for a week that had some after turning off |
 | E2E-255 | the parent tour skips the warning and penalty steps while off (6 steps)      |
+| E2E-256 | the weekly review of a family without penalties and warnings leaves them out |
