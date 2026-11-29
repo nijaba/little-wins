@@ -231,6 +231,13 @@ const migrations = [
   (db) => {
     addColumn(db, 'families', 'penalties', 'INT NOT NULL DEFAULT 1');
   },
+
+  // 15: warnings get their own switch. Each family starts with the value its penalties switch had,
+  // which covered both until now.
+  (db) => {
+    addColumn(db, 'families', 'warnings', 'INT NOT NULL DEFAULT 1');
+    db.exec('UPDATE families SET warnings = penalties');
+  },
 ];
 
 function migrate(db) {

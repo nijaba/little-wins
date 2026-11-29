@@ -62,6 +62,7 @@ function buildState(
       weekStart,
       language: family.language,
       penalties: !!family.penalties,
+      warnings: !!family.warnings,
     },
     // A child's device sees only its own child.
     children: parent ? children : [selected],

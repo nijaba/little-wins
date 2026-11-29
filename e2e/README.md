@@ -98,8 +98,12 @@ project page skips them. So run them locally after any change to the page or the
 | E2E-240 | first, last, first star in the child's jar opens the emoji picker; the pick is the child's only|
 | E2E-250 | the operator opens the dashboard from the app, changes a setting, sees a refusal, resets it |
 | E2E-251 | the dashboard tells a visitor to sign in first                                |
-| E2E-252 | setup shows the penalties box unticked; a family made that way has no warning buttons, Penalties section or Settings list |
-| E2E-253 | ticking the box in Settings → Family brings them back (and survives a reload); unticking hides them again |
-| E2E-254 | the weekly review shows points lost and warnings when on, and still for a week that had some after turning off |
-| E2E-255 | the parent tour skips the warning and penalty steps while off (6 steps)      |
+| E2E-252 | setup shows both boxes (penalties, warnings) unticked; a family made that way has no warning buttons, Penalties section or Settings list |
+| E2E-253 | ticking both boxes in Settings → Family brings them back (and survives a reload); unticking hides them again |
+| E2E-254 | the weekly review shows points lost and warnings when on; after turning both off, only what that week had (the warning) |
+| E2E-255 | the parent tour skips the warning and penalty steps while both are off (6 steps) |
 | E2E-256 | the weekly review of a family without penalties and warnings leaves them out |
+| E2E-257 | only warnings on: warning buttons, no Penalties section or Settings list     |
+| E2E-258 | only penalties on: Penalties section and Settings list, no warning buttons   |
+| E2E-259 | the parent tour has 7 steps with only warnings on (warning step, no penalty step) |
+| E2E-260 | the parent tour has 7 steps with only penalties on (penalty step, no warning step) |

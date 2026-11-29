@@ -101,9 +101,10 @@ window.LW_STRINGS.de = {
     monday: 'Montag',
     sunday: 'Sonntag',
     starter: 'Mit einer Beispielliste für Verhalten und Belohnungen starten',
-    penalties: 'Abzüge und Verwarnungen verwenden',
+    penalties: 'Abzüge verwenden (sie ziehen Punkte ab)',
+    warnings: 'Verwarnungen verwenden (ein Hinweis, ohne Punktabzug)',
     penaltiesHint:
-      'Sie ziehen Punkte ab oder markieren ein Verhalten. Nur Eltern sehen sie, und sie lassen sich später in den Einstellungen einschalten.',
+      'Nur Eltern sehen sie, und sie lassen sich später in den Einstellungen einschalten.',
     language: 'Sprache',
     create: 'Erstellen',
     private:
@@ -295,7 +296,8 @@ window.LW_STRINGS.de = {
     monday: 'Montag',
     sunday: 'Sonntag',
     language: 'Sprache',
-    penaltiesSwitch: 'Abzüge und Verwarnungen verwenden',
+    penaltiesSwitch: 'Abzüge verwenden (sie ziehen Punkte ab)',
+    warningsSwitch: 'Verwarnungen verwenden (ein Hinweis, ohne Punktabzug)',
     penaltiesHint:
       'Nur Eltern sehen sie. Ausgeschaltet verschwinden sie aus Heute und den Einstellungen; frühere bleiben im Verlauf.',
     save: 'Speichern',
@@ -502,7 +504,8 @@ window.LW_STRINGS.de = {
     invalidDay: 'Dieser Tag ist ungültig.',
     invalidTimeZone: 'Unbekannte Zeitzone.',
     invalidLanguage: 'Unbekannte Sprache.',
-    penaltiesOff: 'Abzüge und Verwarnungen sind für diese Familie ausgeschaltet.',
+    penaltiesOff: 'Abzüge sind für diese Familie ausgeschaltet.',
+    warningsOff: 'Verwarnungen sind für diese Familie ausgeschaltet.',
     setupDone: 'Dieses Konto hat schon eine Familie.',
     setupNotAllowed: 'Schließe zuerst die Anmeldung ab.',
     privateInstance:

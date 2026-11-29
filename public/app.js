@@ -36,8 +36,9 @@
 
   const $ = (id) => document.getElementById(id);
   const P = () => S.role === 'parent';
-  // Penalties and warnings: a family's choice (on when an older server doesn't say).
+  // Penalties and warnings: each a family's choice (on when an older server doesn't say).
   const pens = () => S.family?.penalties !== false;
+  const warns = () => S.family?.warnings !== false;
 
   // ---- Language ----
 
@@ -386,8 +387,8 @@
   const TOUR = {
     parent: [
       { key: 'earn', tab: 'today', sel: '[data-tour=earn]' },
-      { key: 'warn', tab: 'today', sel: '[data-tour=warn]', pen: true },
-      { key: 'penalties', tab: 'today', sel: '[data-tour=penalties]', pen: true },
+      { key: 'warn', tab: 'today', sel: '[data-tour=warn]', on: () => warns() },
+      { key: 'penalties', tab: 'today', sel: '[data-tour=penalties]', on: () => pens() },
       { key: 'marks', tab: 'week', sel: '[data-tour=marks]' },
       { key: 'rewards', tab: 'rew', sel: '[data-tour=ring]' },
       { key: 'history', tab: 'hist', sel: '[data-tour=hist]' },
@@ -422,8 +423,8 @@
   function startTour() {
     answerOffer();
     const role = P() ? 'parent' : 'child';
-    // Without penalties and warnings, their steps are left out.
-    const steps = TOUR[role].filter((x) => !x.pen || pens());
+    // Without penalties (or warnings), their step is left out.
+    const steps = TOUR[role].filter((x) => !x.on || x.on());
     tour = { role, steps, i: 0, shown: -1, back: document.activeElement };
     goTour(0);
   }
@@ -652,12 +653,20 @@
     try {
       tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
     } catch {}
-    const d = draft || { family: '', child: '', tz, week: 1, starter: true, pen: false };
+    const d = draft || {
+      family: '',
+      child: '',
+      tz,
+      week: 1,
+      starter: true,
+      pen: false,
+      warn: false,
+    };
     draft = null;
     const f = (id, label, v, max) =>
       `<p><label for=${id}>${label}</label><br><input id=${id} maxlength=${max} value="${esc(v)}"></p>`;
     $('app').innerHTML =
-      `<main><h2 class=center>${st.title}</h2><div class=card><p class=p0>${S.me?.name ? st.hello(esc(S.me.name)) : ''}</p>${f('s_family', st.familyName, d.family, 60)}${f('s_child', st.childName, d.child, 40)}${f('s_tz', st.timeZone, d.tz, 60)}${weekRadios('s_week', st, d.week)}${langRadios('s_lang', st.language, lang)}<p><label class=chk><input id=s_starter type=checkbox${d.starter ? ' checked' : ''}> ${st.starter}</label></p><p><label class=chk><input id=s_pen type=checkbox${d.pen ? ' checked' : ''}> ${st.penalties}</label><small>${st.penaltiesHint}</small></p><button class=b data-action=do-setup>${st.create}</button></div><p class=center><button class="b g" data-action=logout>${st.signOut}</button></p>${legal()}</main>`;
+      `<main><h2 class=center>${st.title}</h2><div class=card><p class=p0>${S.me?.name ? st.hello(esc(S.me.name)) : ''}</p>${f('s_family', st.familyName, d.family, 60)}${f('s_child', st.childName, d.child, 40)}${f('s_tz', st.timeZone, d.tz, 60)}${weekRadios('s_week', st, d.week)}${langRadios('s_lang', st.language, lang)}<p><label class=chk><input id=s_starter type=checkbox${d.starter ? ' checked' : ''}> ${st.starter}</label></p><p><label class=chk><input id=s_pen type=checkbox${d.pen ? ' checked' : ''}> ${st.penalties}</label></p><p><label class=chk><input id=s_warn type=checkbox${d.warn ? ' checked' : ''}> ${st.warnings}</label><small>${st.penaltiesHint}</small></p><button class=b data-action=do-setup>${st.create}</button></div><p class=center><button class="b g" data-action=logout>${st.signOut}</button></p>${legal()}</main>`;
   }
 
   // Picking a language during setup shows the page in it right away, keeping what was typed.
@@ -669,6 +678,7 @@
       week: +document.querySelector('input[name=s_week]:checked').value,
       starter: $('s_starter').checked,
       pen: $('s_pen').checked,
+      warn: $('s_warn').checked,
     };
     await useLang(l);
     renderSetup();
@@ -682,6 +692,7 @@
       week_start: +document.querySelector('input[name=s_week]:checked').value,
       starter: $('s_starter').checked,
       penalties: $('s_pen').checked,
+      warnings: $('s_warn').checked,
       language: document.querySelector('input[name=s_lang]:checked')?.value || lang,
     });
   }
@@ -1057,6 +1068,7 @@
         week_start: +document.querySelector('input[name=f_week]:checked').value,
         language: document.querySelector('input[name=f_lang]:checked')?.value,
         penalties: $('f_pen').checked,
+        warnings: $('f_warn').checked,
       }),
     'del-child': (d) => {
       const c = S.children.find((x) => x.id === +d.id);
@@ -1331,7 +1343,7 @@
       .forEach((i, n) => {
         const t = (name) => (n ? '' : ` data-tour=${name}`); // the tour points at the first one
         h += `<div class=card${t('earn')}><div class=row><div>${named(i)}<br><small>${i.note ? `${esc(i.note)} · ` : ''}${range(i)}</small></div>${
-          P() && !pens()
+          P() && !warns()
             ? `<div><button class=b data-action=add data-id=${i.id}>+</button></div>`
             : P()
               ? `<div><button class=b data-action=add data-id=${i.id}>+</button> <button class="b w" data-action=warn data-id=${i.id}${t('warn')}>${STR.today.warnButton(S.warn[i.id] || 0)}</button></div>`
@@ -1371,8 +1383,9 @@
     let h = `<div class="card wnav noprint"><button class="b g" ${rev.prev ? `data-action=review-week data-week="${rev.prev}"` : 'disabled'} aria-label="${wk.prevLabel}">‹</button><div><b>${rev.current ? wk.thisWeek : wk.weekOf(fd(rev.start))}</b><br><small>${range}</small></div><button class="b g" ${rev.next ? `data-action=review-week data-week="${rev.next}"` : 'disabled'} aria-label="${wk.nextLabel}">›</button></div>`;
     h += `<h3>${R.title(esc(rev.child.name))}</h3><p class=hint><small>${range}</small></p>`;
     // With penalties and warnings off, a week (or the last weeks) that still has some keeps showing them.
-    const past = rev.recent.some((x) => x.lost || x.warnings);
-    h += `<div class=card>${stat(R.stars, `${w.stars} ${STR.star}`)}${stat(R.earned, `+${w.earned}`)}${pens() || w.lost || w.warnings ? stat(R.lost, w.lost ? `−${w.lost}` : '0') + stat(R.warnings, w.warnings) : ''}${stat(R.perfectDays, w.perfectDays)}${stat(R.badDays, w.badDays)}</div>`;
+    const pastLost = pens() || rev.recent.some((x) => x.lost);
+    const pastWarn = warns() || rev.recent.some((x) => x.warnings);
+    h += `<div class=card>${stat(R.stars, `${w.stars} ${STR.star}`)}${stat(R.earned, `+${w.earned}`)}${pens() || w.lost ? stat(R.lost, w.lost ? `−${w.lost}` : '0') : ''}${warns() || w.warnings ? stat(R.warnings, w.warnings) : ''}${stat(R.perfectDays, w.perfectDays)}${stat(R.badDays, w.badDays)}</div>`;
     const most = Math.max(1, ...rev.byDay.map((d) => d.earned));
     h += `<h3>${R.byDay}</h3><div class=card>${rev.byDay
       .map(
@@ -1400,10 +1413,10 @@
     h += list(R.warnedFor, rev.warnedFor, (x) => R.times(x.times));
     if (!w.earned && !w.lost && !w.warnings && !w.perfectDays && !w.badDays)
       h += `<p class=center><small>${R.none}</small></p>`;
-    h += `<h3>${R.recent}</h3><div class="card rv-table"><table><thead><tr><th>${R.week}</th><th>${STR.star}</th><th>+</th>${pens() || past ? '<th>−</th><th>⚠</th>' : ''}</tr></thead><tbody>${rev.recent
+    h += `<h3>${R.recent}</h3><div class="card rv-table"><table><thead><tr><th>${R.week}</th><th>${STR.star}</th><th>+</th>${pastLost ? '<th>−</th>' : ''}${pastWarn ? '<th>⚠</th>' : ''}</tr></thead><tbody>${rev.recent
       .map(
         (x) =>
-          `<tr><td>${fd(x.start)}</td><td>${x.stars}</td><td>${x.earned}</td>${pens() || past ? `<td>${x.lost}</td><td>${x.warnings}</td>` : ''}</tr>`,
+          `<tr><td>${fd(x.start)}</td><td>${x.stars}</td><td>${x.earned}</td>${pastLost ? `<td>${x.lost}</td>` : ''}${pastWarn ? `<td>${x.warnings}</td>` : ''}</tr>`,
       )
       .join('')}</tbody></table></div>`;
     h += `<p class="center noprint"><button class=b data-action=print>${R.print}</button> <button class="b g" data-action=review-close>${R.back}</button></p>`;
@@ -1770,7 +1783,7 @@
       'fam',
       st.family,
       esc(fam.name),
-      `<div class=card><p class=p0><label for=f_fam>${st.familyName}</label><br><input id=f_fam maxlength=60 value="${esc(fam.name)}"></p><p><label for=f_tz>${st.timeZone}</label><br><input id=f_tz maxlength=60 value="${esc(fam.timezone)}"></p>${weekRadios('f_week', st, fam.weekStart)}${langRadios('f_lang', st.language, fam.language || 'en')}<p><label class=chk><input id=f_pen type=checkbox${pens() ? ' checked' : ''}> ${st.penaltiesSwitch}</label><small>${st.penaltiesHint}</small></p><button class=b data-action=save-family>${st.save}</button></div>${S.me.owner && !demo ? ownerTools() : ''}${S.idleDays ? `<p class=hint><small>${st.idleNote(S.idleDays)}</small></p>` : ''}`,
+      `<div class=card><p class=p0><label for=f_fam>${st.familyName}</label><br><input id=f_fam maxlength=60 value="${esc(fam.name)}"></p><p><label for=f_tz>${st.timeZone}</label><br><input id=f_tz maxlength=60 value="${esc(fam.timezone)}"></p>${weekRadios('f_week', st, fam.weekStart)}${langRadios('f_lang', st.language, fam.language || 'en')}<p><label class=chk><input id=f_pen type=checkbox${pens() ? ' checked' : ''}> ${st.penaltiesSwitch}</label></p><p><label class=chk><input id=f_warn type=checkbox${warns() ? ' checked' : ''}> ${st.warningsSwitch}</label><small>${st.penaltiesHint}</small></p><button class=b data-action=save-family>${st.save}</button></div>${S.me.owner && !demo ? ownerTools() : ''}${S.idleDays ? `<p class=hint><small>${st.idleNote(S.idleDays)}</small></p>` : ''}`,
     );
     let c = '';
     for (const k of S.children) {

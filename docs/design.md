@@ -67,16 +67,15 @@ These hold in both hosting modes. With several children **(target)**, each rule 
 
 ### Penalties and warnings: a family's choice
 
-Owner's decisions, 2026-11-28. Some families don't want anything that takes points away, so penalties and warnings are one switch per family, `families.penalties` (migration 14).
+Owner's decisions, 2026-11-28. Some families don't want anything that takes points away, and some don't want warnings either, so each is its own switch per family: `families.penalties` (migration 14) and `families.warnings` (migration 15). They are independent: a family can keep warnings and drop penalties, or the reverse.
 
-- **Off for a new family.** Setup asks "Use penalties and warnings?" with the box unticked, and a line saying they're for parents only and can be turned on later. A setup request without the field (an older page) keeps them on, as before. **On for families that existed before** the switch, so nothing changes under them. Demo families have them on, to show everything.
-- **Changed** in Settings → Family by any parent, saved with the family (`penalties` in `POST /api/family/save`; a request without it keeps the current value).
-- **While off:**
-  - Today shows no warning buttons and no Penalties section; Settings hides the Penalties list (kept as it is, so turning the switch on again brings it back).
-  - The server refuses a new penalty or warning (`403`, code `penaltiesOff`), so an older page or another parent's phone can't record one.
-  - The weekly review leaves out points lost, warnings and warnings by behavior, except for a week that has some (from before the switch was turned off), so an old week still prints in full; the last-weeks table keeps those columns while any of its weeks has some. The guided tour skips its warning and penalty steps.
-  - Past penalties and warnings stay in History, keep counting toward the balance, and can still be undone or given a note: rewriting the past would change balances and stars the child has already seen.
-- **Per child** stays possible as before: a penalty can be for some children only. The switch is the family-wide "not in our house".
+- **Off for a new family.** Setup asks "Use penalties" and "Use warnings", both unticked, with a line saying only parents see them and they can be changed later. A setup request without a field (an older page) keeps that one on, as before. **On for families that existed before** the switches, so nothing changes under them (migration 15 copies each family's `penalties` into `warnings`, so a family that turned penalties off before the split keeps both off). Demo families have both on, to show everything.
+- **Changed** in Settings → Family by any parent, saved with the family (`penalties` and `warnings` in `POST /api/family/save`, booleans; a request without one keeps its current value, except that a page from before the split, which sends only `penalties`, sets warnings the same way). Setup treats a missing `warnings` the same way.
+- **While penalties are off:** Today has no Penalties section and Settings hides the Penalties list (kept as it is, so turning the switch on again brings it back). The server refuses a new penalty (`403`, code `penaltiesOff`). The guided tour skips its penalty step.
+- **While warnings are off:** Today has no warning buttons. The server refuses a new warning (`403`, code `warningsOff`). The guided tour skips its warning step.
+- **The weekly review** leaves out points lost while penalties are off, and warnings and warnings by behavior while warnings are off, except for a week that has some (from before the switch was turned off), so an old week still prints in full. The last-weeks table keeps its − (or ⚠) column while penalties (or warnings) are on, or any of its weeks has some.
+- **Past entries stay:** penalties and warnings already given stay in History, keep counting toward the balance, and can still be undone or given a note: rewriting the past would change balances and stars the child has already seen. Switches refuse only new ones, so an older page or another parent's phone can't record one.
+- **Per child** stays possible as before: a penalty can be for some children only. The switches are the family-wide "not in our house".
 - The child's view never showed penalties or warnings, so it doesn't change.
 
 ### Weekly challenges and stars
@@ -136,7 +135,7 @@ Every table except `users` and `family_invites` has a `family_id`, and every que
 
 | Table | Columns (main ones) |
 |---|---|
-| `families` | id, name, timezone (IANA, e.g. `America/Chicago`), week_start, language (`en`, `zh`, `es`, `fr`, `de`; phase 5b), created, last_active (any device's latest use), penalties (1 = penalties and warnings in use; migration 14) |
+| `families` | id, name, timezone (IANA, e.g. `America/Chicago`), week_start, language (`en`, `zh`, `es`, `fr`, `de`; phase 5b), created, last_active (any device's latest use), penalties, warnings (1 = in use; migrations 14 and 15) |
 | `users` | id, provider (`google`/`github`), subject (stable provider ID), email, login, display name, created, last_seen. Unique on (provider, subject). |
 | `memberships` | family_id, user_id, role (`owner`/`parent`), created |
 | `invites` | id, family_id, token_hash, role, created_by, expires, used_at |
@@ -169,7 +168,7 @@ Every table except `users` and `family_invites` has a `family_id`, and every que
 - After sign-in:
   - A member of a family goes to it. (One family per parent in v1.)
   - Holding a valid invite, they join that family as a parent.
-  - Otherwise, if `SIGNUP_MODE` lets them (open, or they're on `PARENT_ALLOWLIST`), a short setup creates a family: family name, timezone (from the browser), the first child's name, the starter list or an empty one, and whether to use penalties and warnings (unticked; see Behavior rules).
+  - Otherwise, if `SIGNUP_MODE` lets them (open, or they're on `PARENT_ALLOWLIST`), a short setup creates a family: family name, timezone (from the browser), the first child's name, the starter list or an empty one, and whether to use penalties and warnings (two boxes, unticked; see Behavior rules).
   - Anyone else sees "This Little Wins is private" and is signed out.
 - `PARENT_ALLOWLIST` entries: `google:you@example.com` (verified email), `github:login`, `google-domain:example.com` (Workspace `hd` claim), `*` (anyone).
 - **Co-parents** join by an invite link: single use, 7 days, created in Settings → Parents. Opening it shows "Sign in to join <family>"; the invite rides through sign-in inside the signed state cookie.
@@ -379,7 +378,7 @@ A short guided tour explains the app to whoever opens it, by role.
 
 - **Offered once.** The first time a device shows a family, a note at the top offers **Take the tour** or **No thanks**. Either answer is kept on the device (`localStorage`, per role), so the note does not come back.
 - **On demand.** **Take the tour** at the bottom of Settings (parents) starts it again; in a demo the banner offers it every time.
-- **Steps by role.** A parent: earning points (the + button), warnings and penalties (only when the family uses them), weekly marks and the star rule, rewards and the progress ring, History and undo, Settings, and adding a child's device. A child: points and stars in the header, the next reward, ways to earn, the week's marks, and rewards. A step switches to the tab it explains.
+- **Steps by role.** A parent: earning points (the + button), warnings and penalties (each only when the family uses it), weekly marks and the star rule, rewards and the progress ring, History and undo, Settings, and adding a child's device. A child: points and stars in the header, the next reward, ways to earn, the week's marks, and rewards. A step switches to the tab it explains.
 - **How a step looks.** The part it explains is outlined and scrolled into view, and the rest dimmed (the page stays usable underneath); a caption, below or above the part so it never covers it, gives a title, a sentence or two, "Step 2 of 7", and Back, Next and Done (Close on every step). Escape closes the tour and returns focus where it was. A step whose part is missing (no penalties in the list) shows its caption on its own. With reduced motion, nothing animates.
 - The tour is drawn by the page alone: no library, nothing sent to the server. Its text is in `public/strings.<lang>.js` like every page string.
 

@@ -100,9 +100,9 @@ window.LW_STRINGS.es = {
     monday: 'Lunes',
     sunday: 'Domingo',
     starter: 'Empezar con una lista de ejemplo de comportamientos y premios',
-    penalties: 'Usar penalizaciones y avisos',
-    penaltiesHint:
-      'Quitan puntos o marcan un comportamiento. Solo los padres los ven, y puedes activarlos más tarde en Ajustes.',
+    penalties: 'Usar penalizaciones (quitan puntos)',
+    warnings: 'Usar avisos (una advertencia, sin quitar puntos)',
+    penaltiesHint: 'Solo los padres los ven, y puedes activarlos más tarde en Ajustes.',
     language: 'Idioma',
     create: 'Crear',
     private:
@@ -292,7 +292,8 @@ window.LW_STRINGS.es = {
     monday: 'Lunes',
     sunday: 'Domingo',
     language: 'Idioma',
-    penaltiesSwitch: 'Usar penalizaciones y avisos',
+    penaltiesSwitch: 'Usar penalizaciones (quitan puntos)',
+    warningsSwitch: 'Usar avisos (una advertencia, sin quitar puntos)',
     penaltiesHint:
       'Solo los padres los ven. Si los desactivas, desaparecen de Hoy y de Ajustes; los anteriores se quedan en Historial.',
     save: 'Guardar',
@@ -494,7 +495,8 @@ window.LW_STRINGS.es = {
     invalidDay: 'Ese día no es válido.',
     invalidTimeZone: 'Zona horaria desconocida.',
     invalidLanguage: 'Idioma desconocido.',
-    penaltiesOff: 'Las penalizaciones y los avisos están desactivados para esta familia.',
+    penaltiesOff: 'Las penalizaciones están desactivadas para esta familia.',
+    warningsOff: 'Los avisos están desactivados para esta familia.',
     setupDone: 'Esta cuenta ya tiene una familia.',
     setupNotAllowed: 'Termina primero de entrar.',
     privateInstance:
