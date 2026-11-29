@@ -69,6 +69,24 @@ Recording and undoing entries.
 | PT-06 | Adding without a child or with an unknown item answers 404 | API |
 | PT-07 | A parent adds, changes and clears a note on points or a warning, never on a mark; the child never sees it | API |
 
+## PN: Penalties and warnings as a family's choice
+
+`families.penalties` (migration 14), set at setup and in Settings → Family. See design.md, "Penalties and warnings: a family's choice".
+
+| ID | Expectation | Level |
+| --- | --- | --- |
+| PN-01 | Setup stores the choice: false, true, and on when the field is missing (an older page) | API |
+| PN-02 | Setup refuses a switch that is not a boolean (400 badRequest) and creates nothing | API |
+| PN-03 | While off, a warning or a penalty is refused (403 penaltiesOff); points and marks still work; an unknown item is still 404 | API |
+| PN-04 | While off, past penalties and warnings stay in History and the balance, and can be noted and undone | API |
+| PN-05 | Turning it back on records penalties and warnings again; the penalty list was kept | API |
+| PN-06 | family/save switches it, keeps it when the field is missing, refuses a non-boolean and changes nothing then | API |
+| PN-07 | A child's device can't change the switch or record a warning | API |
+| PN-08 | One family's switch never changes another's | API |
+| PN-09 | A database from before migration 14 keeps penalties on for its families | API |
+| PN-10 | The column defaults to 1 (not null); setup writes 0 or 1 as asked | API |
+| PN-11 | A demo family has penalties and warnings on | API |
+
 ## WK: Weekly challenges and stars
 
 Marks, bad days, star rule and past weeks.

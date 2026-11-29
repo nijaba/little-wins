@@ -62,6 +62,7 @@ test('SU-04 setup with the starter list creates it, and the first child', async 
     timezone: 'America/Chicago',
     weekStart: 1,
     language: 'en',
+    penalties: true,
   });
   assert.deepEqual(
     S.children.map((c) => c.name),

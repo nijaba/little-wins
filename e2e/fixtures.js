@@ -168,7 +168,7 @@ async function signInAs(page, who = 'Alice', provider = 'Google') {
 /** Fills the setup form and creates the family. Lands on Today. */
 async function createFamily(
   page,
-  { family = 'The Testers', child = 'Kid', starter = true, weekStart } = {},
+  { family = 'The Testers', child = 'Kid', starter = true, weekStart, penalties = true } = {},
 ) {
   await expect(page.getByRole('heading', { name: 'Set up your family' })).toBeVisible();
   await page.getByLabel('Family name').fill(family);
@@ -176,6 +176,8 @@ async function createFamily(
   if (weekStart) await page.getByLabel(weekStart, { exact: true }).check();
   if (!starter)
     await page.getByLabel('Start with a sample list of behaviors and rewards').uncheck();
+  // The box is unticked on the page; most tests want penalties and warnings, so tick it.
+  if (penalties) await page.getByLabel('Use penalties and warnings').check();
   await page.getByRole('button', { name: 'Create' }).click();
   await expect(page.locator('header b')).toBeVisible();
 }

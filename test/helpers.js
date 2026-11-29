@@ -287,6 +287,7 @@ async function newFamily(
     who,
     provider,
     language,
+    penalties,
     headers,
   } = {},
 ) {
@@ -311,6 +312,7 @@ async function newFamily(
       week_start: weekStart,
       starter,
       language,
+      ...(penalties === undefined ? {} : { penalties }),
     },
     { headers },
   );
