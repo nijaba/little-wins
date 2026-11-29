@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
+Penalties and warnings become a family's choice. The database migrates on start (migrations 14 and 15); take a backup before updating, as usual.
+
 ### Added for families
 
 - Penalties and warnings are each a family's choice: **Use penalties** and **Use warnings** at setup (both unticked for a new family) and in Settings → Family, independent of each other. Turned off, Today, Settings and the tour leave that one out, the weekly review shows it only for weeks that had some, and the server refuses new ones (`penaltiesOff`, `warningsOff`); past ones stay in History and still count. Families that existed before keep both on. Migrations 14 and 15.
@@ -113,6 +117,7 @@ The first release (tagged; no container image was published).
 - Radio buttons keep their natural width.
 - A lone button on a line wraps, so German text fits 360 px.
 
-[Unreleased]: https://github.com/nijaba/little-wins/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/nijaba/little-wins/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/nijaba/little-wins/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/nijaba/little-wins/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/nijaba/little-wins/releases/tag/v0.1.0
