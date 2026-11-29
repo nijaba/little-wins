@@ -243,15 +243,19 @@ function createRouter({
       const family = repo.family(fid);
       const language = b.language ?? family.language;
       if (!i18n.isLanguage(language)) return [400, apiError('invalidLanguage')];
-      // Penalties and warnings: kept as they are when the page doesn't send the switch.
+      // Penalties and warnings: each kept as it is when the page doesn't send it. A page from before
+      // they were split sends only penalties, which then covers warnings too.
       const penalties = b.penalties ?? !!family.penalties;
-      if (typeof penalties !== 'boolean') return [400, apiError('badRequest')];
+      const warnings = b.warnings ?? b.penalties ?? !!family.warnings;
+      if (typeof penalties !== 'boolean' || typeof warnings !== 'boolean')
+        return [400, apiError('badRequest')];
       repo.updateFamily(fid, {
         name,
         timezone: b.timezone,
         weekStart: +b.week_start === 0 ? 0 : 1,
         language,
         penalties,
+        warnings,
       });
       return [200, state()];
     },
@@ -359,9 +363,10 @@ function createRouter({
     // An item for some children only can't be recorded for another child.
     if (!repo.itemAppliesTo(fid, item.id, child.id)) return [400, apiError('badRequest')];
     const family = repo.family(fid);
-    // A family that turned penalties and warnings off records neither (past ones stay).
-    if (!family.penalties && (kind === 'warn' || (kind === 'add' && item.kind === 'penalty')))
+    // A family that turned penalties or warnings off records no new ones (past ones stay).
+    if (!family.penalties && kind === 'add' && item.kind === 'penalty')
       return [403, apiError('penaltiesOff')];
+    if (!family.warnings && kind === 'warn') return [403, apiError('warningsOff')];
     const day = today(family.timezone);
     const limited = full(fid, 'entriesPerDay', day);
     if (limited) return limited;
@@ -483,15 +488,19 @@ function createRouter({
     // Default: the browser's language.
     const language = b.language ?? i18n.fromAcceptLanguage(req.headers['accept-language']);
     if (!i18n.isLanguage(language)) return [400, apiError('invalidLanguage')];
-    // Setup asks, unticked; a request without the field (an older page) keeps them on, as before.
+    // Setup asks, unticked; a request without a field (an older page) keeps it on, as before. A page
+    // from before penalties and warnings were split sends only penalties, which covers both.
     const penalties = b.penalties ?? true;
-    if (typeof penalties !== 'boolean') return [400, apiError('badRequest')];
+    const warnings = b.warnings ?? b.penalties ?? true;
+    if (typeof penalties !== 'boolean' || typeof warnings !== 'boolean')
+      return [400, apiError('badRequest')];
     const fid = repo.createFamily({
       name: familyName,
       timezone: b.timezone,
       weekStart: +b.week_start === 0 ? 0 : 1,
       language,
       penalties,
+      warnings,
       ownerId: s.userId,
       childName,
       starter: b.starter !== false,

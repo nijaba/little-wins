@@ -54,9 +54,10 @@ The first time you sign in, a short form creates your family:
   uses it. You can change it later in Settings.
 - **Start with a sample list of behaviors and rewards:** a ready-made list in your language that you then edit.
   Leave it ticked unless you want to start from nothing.
-- **Use penalties and warnings:** unticked, so your family starts with only good news: points, stars and
-  rewards, with nothing that takes points away. Tick it if you want [warnings](#warnings) and
-  [penalties](#penalties) too. Only parents ever see them, and you can change your mind later in Settings.
+- **Use penalties** and **Use warnings:** both unticked, so your family starts with only good news: points,
+  stars and rewards. Tick [penalties](#penalties) if you want something that takes points away, and
+  [warnings](#warnings) for a heads-up that costs nothing; you can pick one without the other. Only parents
+  ever see them, and you can change your mind later in Settings.
 
 Choose **Create**, and you're in.
 
@@ -145,8 +146,8 @@ Little Wins also cheers on its own: **3 perfect days in a row** (or more) and **
 
 ### Warnings
 
-Warnings and penalties are there only if your family uses them: **Use penalties and warnings** at setup, or
-later in **Settings → Family**. Without them, Today shows just the **+** buttons.
+Warnings and penalties are each there only if your family uses them: **Use warnings** and **Use penalties**
+at setup, or later in **Settings → Family**. Without either, Today shows just the **+** buttons.
 
 The yellow **⚠0/2** button gives a warning on that behavior: a gentle heads-up, such as "that's your first
 warning about tidying up". It costs no points. The count goes up for the day (1/2, 2/2) and starts again the
@@ -222,10 +223,11 @@ Everything in **Settings** is in folding sections. Each header shows a count; ta
 ![The Settings tab: Family, Children, Parents, Behaviors, Penalties, Weekly challenges, Rewards and Devices, each with a count](images/parent-settings.png)
 
 - **Family:** the family's name, time zone, which day the week starts, and the language. **Save** applies them
-  to every device in the family. **Use penalties and warnings** turns them on or off for the whole family.
-  Turned off, the warning buttons and penalties disappear from Today and Settings, and the weekly review
-  leaves them out. Penalties and warnings already given stay in History and still count, and your penalty list
-  is kept for when you turn them back on.
+  to every device in the family. **Use penalties** and **Use warnings** turn each one on or off for the whole
+  family. Turned off, penalties disappear from Today and Settings (or the warning buttons from Today), and the
+  weekly review leaves them out, except for weeks that had some, which still show and print in full.
+  Penalties and warnings already given stay in History and still count, and your penalty list is kept for
+  when you turn penalties back on.
 - **Children:** **🔔 Notices on their device** lets your child's phone or tablet get a notice when they unlock
   a reward or reach a milestone ("⭐ You unlocked New book!"). Turn it on here, then tap **Turn on
   notifications** on their device (it's also under a new device's code, see

@@ -9,6 +9,7 @@ Parents record good behavior and day-by-day marks on a few weekly challenges. Ch
 - **Co-parents** join by an invite link; the owner can remove a parent or hand over ownership
 - **Children's devices** join with a one-time code or link from a parent, with no password and no account
 - **Points** for behaviors, fixed or within a range, with undo
+- **Penalties and warnings** only if the family wants them: two switches, off for a new family, never shown to children
 - **Weekly challenges** marked perfect, OK or bad; a good week wins a star
 - **Rewards** as milestones of stars and points, with a celebration when one unlocks
 - **Past weeks** to look back and fix a mark; each family sets its own time zone and week start

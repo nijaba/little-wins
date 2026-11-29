@@ -418,6 +418,7 @@ test('ST-03 the family name, time zone and week start are parent settings', asyn
     weekStart: 0,
     language: 'en',
     penalties: true,
+    warnings: true,
   });
   assert.equal(
     (await srv.api(f.jar, '/api/family/save', { name: '', timezone: 'UTC' })).status,

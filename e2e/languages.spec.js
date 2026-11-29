@@ -95,6 +95,7 @@ async function setUpIn(page, lang, { family = 'The Testers', child = 'Kid', brow
   await page.getByLabel(st.childName).fill(child);
   // With penalties and warnings, so their screens are checked too.
   await page.getByLabel(st.penalties).check();
+  await page.getByLabel(st.warnings).check();
   await page.getByRole('button', { name: st.create }).click();
   await expect(page.locator('header b')).toBeVisible();
 }

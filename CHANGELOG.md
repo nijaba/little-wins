@@ -6,7 +6,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Added for families
 
-- Penalties and warnings are a family's choice: **Use penalties and warnings** at setup (unticked for a new family) and in Settings → Family. Turned off, Today, Settings, the weekly review and the tour leave them out, and the server refuses new ones (`penaltiesOff`); past ones stay in History and still count. Families that existed before keep them on. Migration 14.
+- Penalties and warnings are each a family's choice: **Use penalties** and **Use warnings** at setup (both unticked for a new family) and in Settings → Family, independent of each other. Turned off, Today, Settings and the tour leave that one out, the weekly review shows it only for weeks that had some, and the server refuses new ones (`penaltiesOff`, `warningsOff`); past ones stay in History and still count. Families that existed before keep both on. Migrations 14 and 15.
 
 ## [0.1.1] - 2026-11-20
 

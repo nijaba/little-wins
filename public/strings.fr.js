@@ -101,9 +101,10 @@ window.LW_STRINGS.fr = {
     monday: 'Lundi',
     sunday: 'Dimanche',
     starter: 'Commencer avec une liste d’exemples de comportements et de récompenses',
-    penalties: 'Utiliser des pénalités et des avertissements',
+    penalties: 'Utiliser des pénalités (elles retirent des points)',
+    warnings: 'Utiliser des avertissements (un rappel, sans retrait de points)',
     penaltiesHint:
-      'Ils retirent des points ou signalent un comportement. Seuls les parents les voient, et on peut les activer plus tard dans les Réglages.',
+      'Seuls les parents les voient, et on peut les activer plus tard dans les Réglages.',
     language: 'Langue',
     create: 'Créer',
     private:
@@ -294,7 +295,8 @@ window.LW_STRINGS.fr = {
     monday: 'Lundi',
     sunday: 'Dimanche',
     language: 'Langue',
-    penaltiesSwitch: 'Utiliser des pénalités et des avertissements',
+    penaltiesSwitch: 'Utiliser des pénalités (elles retirent des points)',
+    warningsSwitch: 'Utiliser des avertissements (un rappel, sans retrait de points)',
     penaltiesHint:
       'Seuls les parents les voient. Désactivés, ils disparaissent d’Aujourd’hui et des Réglages ; les anciens restent dans l’Historique.',
     save: 'Enregistrer',
@@ -504,7 +506,8 @@ window.LW_STRINGS.fr = {
     invalidDay: 'Ce jour n’est pas valide.',
     invalidTimeZone: 'Fuseau horaire inconnu.',
     invalidLanguage: 'Langue inconnue.',
-    penaltiesOff: 'Les pénalités et les avertissements sont désactivés pour cette famille.',
+    penaltiesOff: 'Les pénalités sont désactivées pour cette famille.',
+    warningsOff: 'Les avertissements sont désactivés pour cette famille.',
     setupDone: 'Ce compte a déjà une famille.',
     setupNotAllowed: 'Termine d’abord la connexion.',
     privateInstance:

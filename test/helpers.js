@@ -288,6 +288,7 @@ async function newFamily(
     provider,
     language,
     penalties,
+    warnings,
     headers,
   } = {},
 ) {
@@ -313,6 +314,7 @@ async function newFamily(
       starter,
       language,
       ...(penalties === undefined ? {} : { penalties }),
+      ...(warnings === undefined ? {} : { warnings }),
     },
     { headers },
   );

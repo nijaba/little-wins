@@ -38,10 +38,10 @@ function createRepo(db) {
   // --- Families -------------------------------------------------------------------------
   const family = (fid) => db.prepare('SELECT * FROM families WHERE id=?').get(fid);
 
-  function updateFamily(fid, { name, timezone, weekStart, language, penalties }) {
+  function updateFamily(fid, { name, timezone, weekStart, language, penalties, warnings }) {
     db.prepare(
-      'UPDATE families SET name=?, timezone=?, week_start=?, language=?, penalties=? WHERE id=?',
-    ).run(name, timezone, weekStart, language, penalties ? 1 : 0, fid);
+      'UPDATE families SET name=?, timezone=?, week_start=?, language=?, penalties=?, warnings=? WHERE id=?',
+    ).run(name, timezone, weekStart, language, penalties ? 1 : 0, warnings ? 1 : 0, fid);
   }
 
   /** Creates a family with its owner and first child; optionally the starter list, in its language. */
@@ -51,6 +51,7 @@ function createRepo(db) {
     weekStart = 1,
     language = 'en',
     penalties = true,
+    warnings = true,
     ownerId,
     childName,
     starter,
@@ -59,10 +60,18 @@ function createRepo(db) {
       const fid = Number(
         db
           .prepare(
-            'INSERT INTO families(name,timezone,week_start,language,penalties,created,last_active) VALUES(?,?,?,?,?,?,?)',
+            'INSERT INTO families(name,timezone,week_start,language,penalties,warnings,created,last_active) VALUES(?,?,?,?,?,?,?,?)',
           )
-          .run(name, timezone, weekStart, language, penalties ? 1 : 0, now(), now())
-          .lastInsertRowid,
+          .run(
+            name,
+            timezone,
+            weekStart,
+            language,
+            penalties ? 1 : 0,
+            warnings ? 1 : 0,
+            now(),
+            now(),
+          ).lastInsertRowid,
       );
       db.prepare('INSERT INTO memberships(family_id,user_id,role,created) VALUES(?,?,?,?)').run(
         fid,
