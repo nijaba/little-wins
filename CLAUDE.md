@@ -99,3 +99,5 @@ site/            the project page (index.html, style.css), published to GitHub P
    HEADLINES, PRIORITY, REPORT_PATH, PUSH): save the report to a local file first, push only when there is
    something to act on, and keep headlines generic (no names, emails, secrets or quotes). Never improvise
    another channel; if the skill is missing, say so in the report.
+   The skill's settings (Slack user ID, ntfy topic) live only in `~/.config/notify-owner/config`:
+   never copy them into this repo, and check the diff for them before pushing.
