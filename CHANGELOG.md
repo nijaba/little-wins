@@ -4,6 +4,11 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Security
+
+- The app and bot images upgrade OpenSSL (`libcrypto3`, `libssl3`) from Alpine's repository at build, since the latest `node:24-alpine` still ships a version with a high CVE (Node bundles its own OpenSSL, so the app wasn't using these).
+- Dev tools: patched `minimatch`, `glob` and `cross-spawn` through `overrides` (never in the image).
+
 ## [0.2.0] - 2026-11-28
 
 Penalties and warnings become a family's choice, and the footer shows the version. The database migrates on start (migrations 14 and 15); take a backup before updating, as usual.
