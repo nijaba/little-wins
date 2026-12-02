@@ -95,3 +95,9 @@ site/            the project page (index.html, style.css), published to GitHub P
 3. Never test against real data: tests use a temporary database.
 4. A feature isn't done until everything that describes it is updated in the same change: `docs/user-guide.md` (families), `docs/admin-guide.md` (operators, for settings or deployment), the README's feature list, the project page (`site/index.html`), `CHANGELOG.md`, the demo family (`server/demo.js`, so a visitor sees it) and the guided tour. If a screen the guide pictures or tour video show has changed, regenerate them (`node scripts/guide-pictures.js`, `node scripts/tour-video.js`). Say in the PR which of these didn't need a change.
 5. The page runs under a strict Content Security Policy: no inline scripts, styles or event handlers. Use `data-action` attributes and the delegated listeners in `app.js`; set dynamic sizes through the DOM, not `style=` attributes.
+6. Scheduled or unattended runs notify the owner only through the `notify-owner` skill (TITLE, REPORT,
+   HEADLINES, PRIORITY, REPORT_PATH, PUSH): save the report to a local file first, push only when there is
+   something to act on, and keep headlines generic (no names, emails, secrets or quotes). Never improvise
+   another channel; if the skill is missing, say so in the report.
+   The skill's settings (Slack user ID, ntfy topic) live only in `~/.config/notify-owner/config`:
+   never copy them into this repo, and check the diff for them before pushing.
