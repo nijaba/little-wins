@@ -4,10 +4,19 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-01
+
+Security and dependency updates; nothing changes for families. No migration.
+
 ### Security
 
 - The app and bot images upgrade OpenSSL (`libcrypto3`, `libssl3`) from Alpine's repository at build, since the latest `node:24-alpine` still ships a version with a high CVE (Node bundles its own OpenSSL, so the app wasn't using these).
 - Dev tools: patched `minimatch`, `glob` and `cross-spawn` through `overrides` (never in the image).
+
+### Changed
+
+- The Telegram bot uses the Anthropic SDK 1.10.0 (was 1.7.0).
+- Dev tools: Biome 2.6.8 and Playwright 1.65.1.
 
 ## [0.2.0] - 2026-11-28
 
@@ -126,7 +135,8 @@ The first release (tagged; no container image was published).
 - Radio buttons keep their natural width.
 - A lone button on a line wraps, so German text fits 360 px.
 
-[Unreleased]: https://github.com/nijaba/little-wins/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/nijaba/little-wins/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/nijaba/little-wins/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/nijaba/little-wins/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/nijaba/little-wins/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/nijaba/little-wins/releases/tag/v0.1.0
