@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed
+
+- Dev tools: browser tests run at most 4 at a time locally (CI keeps its own count), so WebKit no longer times out on machines with many cores.
+
 ## [0.2.1] - 2026-12-01
 
 Security and dependency updates; nothing changes for families. No migration.

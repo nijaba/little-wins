@@ -9,6 +9,10 @@ module.exports = defineConfig({
   timeout: ci ? 60_000 : 30_000,
   testDir: 'e2e',
   fullyParallel: true,
+  // Locally, at most 4 at once: Playwright's default (half the cores) starts so many WebKit
+  // browsers on a big machine that clicks time out. CI sets --workers per job (see ci.yml);
+  // --workers on the command line wins here too.
+  workers: ci ? undefined : 4,
   forbidOnly: ci,
   retries: ci ? 1 : 0,
   reporter: ci ? [['github'], ['html', { open: 'never' }]] : 'list',
