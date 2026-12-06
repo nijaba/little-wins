@@ -7,8 +7,8 @@ COPY bot/package.json bot/package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts
 
 FROM node@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
-# Its own user, and no package managers in the final image (as for the app); OpenSSL upgraded as there.
-RUN apk upgrade --no-cache libcrypto3 libssl3 \
+# Its own user, and no package managers in the final image (as for the app); OpenSSL and BusyBox upgraded as there.
+RUN apk upgrade --no-cache libcrypto3 libssl3 busybox busybox-binsh ssl_client \
  && addgroup -S -g 10002 bot && adduser -S -u 10002 -G bot bot \
  && mkdir /data && chown bot:bot /data \
  && rm -rf /usr/local/lib/node_modules /opt/yarn-* \

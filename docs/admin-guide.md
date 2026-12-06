@@ -627,7 +627,16 @@ npm run lint    # Biome lint and format check
 
 The tests include unit tests of the scoring rules and API tests that start the real server (`server/index.js`) on a free port with a throwaway database, never `data/`. The suite signs in through the fake provider, as the fake test people, the same way a parent would, and it includes cross-family isolation tests: one family can read, change and delete nothing of another family's. It also covers the startup check, sessions, invites, device codes and the child's view-only access.
 
-Some tests depend on the current day, for example the star rule; they work on any day. The page itself (escaping, layout, the Content Security Policy) isn't covered by automated tests yet (Playwright arrives in phase 5); check it in a browser.
+Some tests depend on the current day, for example the star rule; they work on any day.
+
+The page itself (escaping, layout, the Content Security Policy, whole flows at phone sizes) is covered by browser tests in Chromium and WebKit:
+
+```bash
+npm run e2e:install   # once, and after each Playwright update: the browsers and their system packages (asks for sudo)
+npm run test:e2e
+```
+
+Locally they run 4 at a time, since more WebKit browsers at once make clicks time out on a big machine; add `--workers=N` to change it.
 
 ## Running locally by hand
 
