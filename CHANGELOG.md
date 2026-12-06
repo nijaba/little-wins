@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-06
+
+A security update for the images; nothing changes for families. No migration.
+
 ### Security
 
 - The app and bot images upgrade BusyBox (`busybox`, `busybox-binsh`, `ssl_client`) from Alpine's repository at build, for a high CVE in the base image's 1.37.0-r31 (in BusyBox's HTTP server, which neither image runs).
@@ -143,7 +147,8 @@ The first release (tagged; no container image was published).
 - Radio buttons keep their natural width.
 - A lone button on a line wraps, so German text fits 360 px.
 
-[Unreleased]: https://github.com/nijaba/little-wins/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/nijaba/little-wins/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/nijaba/little-wins/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/nijaba/little-wins/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/nijaba/little-wins/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/nijaba/little-wins/compare/v0.1.0...v0.1.1
