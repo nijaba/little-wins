@@ -8,6 +8,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 - Tests: CH-05 no longer fails about once in 3,000 runs, when the random push key in a child's state happened to contain the sibling's name.
 
+### Security
+
+- Dev tools: `minimatch` 11.0.10 through `overrides` (was 11.0.9), for a low advisory in its pattern cache (never in the image).
+
 ## [0.2.2] - 2026-12-06
 
 A security update for the images; nothing changes for families. No migration.
