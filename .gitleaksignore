@@ -2,3 +2,10 @@
 # test/webpush.test.js: the authentication secret from RFC 8291's published example (appendix A),
 # used to check the Web Push encryption byte for byte. Not a key of this project.
 5b652942480f8d0dddcce454bf3371cfa92ed5fe:test/webpush.test.js:generic-api-key:16
+# Made-up session secrets the first tests and browser tests hard-coded (e2e-, test- and
+# smoke-test-secret-0123456789...), used only by throwaway test servers. Removed in b6816d7;
+# they remain in history, which only the weekly scheduled scan reads in full.
+86b41714b3d54ea76c60c5342590995ba951f9ae:e2e/fixtures.js:generic-api-key:16
+53518e1c0d90d5ef7a9742c333931458b5f427bd:test/helpers.js:generic-api-key:14
+242e9a860c012098efb879af444b2c3d0da5fb41:test/smoke.test.js:generic-api-key:19
+afcb067642297d3effc36029f3ec550e269b2abf:test/smoke.test.js:generic-api-key:16
