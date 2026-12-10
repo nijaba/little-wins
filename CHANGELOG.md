@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Fixed
+
+- Tests: CH-05 no longer fails about once in 3,000 runs, when the random push key in a child's state happened to contain the sibling's name.
+
 ## [0.2.2] - 2026-12-06
 
 A security update for the images; nothing changes for families. No migration.
