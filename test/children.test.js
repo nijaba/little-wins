@@ -108,7 +108,11 @@ test('CH-05 a child device always sees only its own child, even asking for a sib
       'the sibling is not even listed',
     );
     assert.equal(K.balance, 0);
-    assert.ok(!JSON.stringify(K).includes('Ann'), 'no trace of the sibling');
+    // notices.key is the installation's random push key (87 base64url characters): it holds
+    // "Ann" about once in 3,000 servers, so the search leaves out that one value.
+    const { key, ...notices } = K.notices;
+    assert.match(key, /^[\w-]+$/);
+    assert.ok(!JSON.stringify({ ...K, notices }).includes('Ann'), 'no trace of the sibling');
   }
   const K = await get(dev.jar);
   for (const key of ['devices', 'parents', 'invites', 'me']) assert.equal(key in K, false, key);
