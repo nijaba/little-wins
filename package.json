@@ -20,8 +20,8 @@
     "e2e:install": "playwright install --with-deps chromium webkit"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
-    "@playwright/test": "1.65.1",
+    "@biomejs/biome": "2.6.10",
+    "@playwright/test": "1.65.2",
     "c8": "12.0.0"
   },
   "overrides": {
