@@ -11,6 +11,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ### Security
 
 - Dev tools: `minimatch` 11.0.10 through `overrides` (was 11.0.9), for a low advisory in its pattern cache (never in the image).
+- Dev tools: `glob` 14.0.9 through `overrides` (was 14.0.6), for two advisories (never in the image).
 
 ## [0.2.2] - 2026-12-06
 
